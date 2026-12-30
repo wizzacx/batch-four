@@ -1,0 +1,10 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const code=fs.readFileSync('app.js','utf8').replace('bootstrap();','');
+let calls=0, messages=[];const cfg={scanSupabaseUrl:'https://example.com',scanSupabasePublishableKey:'not-a-real-key',groceryFunction:'pricegoose-scan'};
+const ctx=vm.createContext({window:{BATCH_CONFIG:cfg},document:{addEventListener:()=>{},querySelector:()=>({value:'A1A 1A1'})},console,Date,Intl,URL,AbortSignal,setTimeout, mock: {functions:{invoke:async(name,{body})=>{calls++;assert.equal(name,'pricegoose-scan');assert.equal(body.postal_code,'A1A 1A1');assert.equal(body.needs.chicken,1800);return {data:{stores:[],unverified:[],errors:[],provider:'PriceGoose',checkedAt:new Date().toISOString()}}}}},report:t=>messages.push(t)});
+vm.runInContext(code,ctx);vm.runInContext("state.postal='A1A 1A1';toast=report;render=()=>{};scanDb=mock;shopStage=2;",ctx);
+(async()=>{assert.ok(vm.runInContext('shopPage()',ctx).includes('Send sign-in link'));assert.ok(!vm.runInContext('shopPage()',ctx).includes('Scan live prices'));
+await vm.runInContext('scan()',ctx);assert.equal(calls,0);
+vm.runInContext('scanSession={user:{id:"test"}};scanOwner=true;',ctx);
+assert.ok(vm.runInContext('shopPage()',ctx).includes('Scan live prices'));await vm.runInContext('scan()',ctx);assert.equal(calls,1);
+let page=vm.runInContext('shopPage()',ctx);assert.ok(page.includes('Live scan: PriceGoose'));vm.runInContext('shopStage=3',ctx);page=vm.runInContext('shopPage()',ctx);assert.ok(page.includes('Record actual receipt'));assert.ok(!page.includes('Record demo receipt'));assert.ok(!vm.runInContext('JSON.stringify(state)',ctx).includes('PriceGoose'));console.log('Owner-only scan, no anonymous call, no persistent prices, independent actual receipt form PASS');})();
