@@ -143,3 +143,8 @@ details.panel{padding:12px 14px;box-shadow:none;margin:12px 0}
  summary:hover{color:#193b28;text-decoration:underline;text-underline-offset:4px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Creative director refinements */
+[data-view=budget] #budgetform input{display:block;margin-top:7px;width:min(100%,240px)}
+button:disabled{color:#596457}
+.checkline:has(input:checked){background:#f2f6ed;border-radius:7px;padding-inline:8px}

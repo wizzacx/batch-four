@@ -1,0 +1,32 @@
+# Batch/Four — product redesign
+
+## 1. UX architecture and copy (before implementation)
+**Design brief:** Make a household's next action obvious. A calm, practical kitchen notebook, not a finance dashboard or a marketing site. Honest prices and independent budgets are non-negotiable. Keep the existing static architecture, account boundaries, local storage, and data integrations.
+
+**Flow:** This week → submit your limit (four people, every 14 days) → set location → owner scans one branch, or compare public estimates → choose complete branch → copy list → record one actual receipt → cook and check off → freeze. Navigation persists: Plan / Budget / Shop / Cook / More. Week control stays consistent. Returning users see the relevant next action: budgets missing, shopping due, or cooking after receipt. The planner remains local and never implies shared account sync.
+
+**Hierarchy:** A single prominent next-step button at the top of Plan; remaining context as secondary actions. Budget: personal limit before household ledger. Shop: location and scan before baskets, show freshness and coverage; only verified complete basket can be selected. Public estimates are a secondary fallback, not a competing primary CTA. Cook: check-off progress before recipes, storage map and food safety. More: configuration, not day-to-day decisions.
+
+**Copy/state map:** 'Submit your budget' → 'Update budget'; 'Save location' → 'Scan live branch prices' (owner) / 'Send sign-in link' (not yet authorized); 'Compare public estimates' secondary; 'Checking nearby branches…' persistent busy state, no duplicate calls; 'No complete branch yet' + missing items and next step; 'Record actual purchase' (requires four submitted limits); 'No receipts yet'; 'Pantry covers this item'; 'Done for this week' with next week switch. Example prices must remain explicitly marked. Errors remain inline for scans and forms, plus announced feedback. Sign-in should not imply all four profiles are shared.
+
+**References consulted:** Awwwards UI and interaction directory (art direction, strong editorial hierarchy); shadcn/ui (semantic component variants, accessible defaults); Impeccable (critique, no decorative clutter); Rauno's Invisible Details (immediate feedback and interruptible motion); Motion (short transform/opacity springs); Ripplix and Awwwards microinteractions (toggle feedback, list reveal); REA (reimplementation philosophy only). Use original CSS/native interactions and free/open resources, no licensed assets, gated content or payment.
+
+## 2. Low-fi layout and density
+Monochrome structural wireframes in wireframe.html; four primary flows, consistent left navigation on wide screens and fixed bottom navigation on phones. Plan's next-step strip precedes metrics, then a menu/household two-column grid. Shop location + scan and branch candidate list precede receipt selection. At 390px the intended columns stack and the next-step CTA is placed before metrics. The wireframe is authored in browser-native HTML; local screenshot rendering was unavailable. Wide layout uses consistent grid lines and margins. Validate real screens at 320, 390, 768, and 1280px after polish; tables need responsive row layout or explicit horizontal overflow.
+
+## 3. Surface polish and interaction states
+Warm neutral canvas, evergreen actions, soft herb-green next-step cue and compact serif display titles. Strong semantic tokens and a single default primary action; secondary and ghost controls distinguish utility actions. Native SVG line icons, consistent corner radii, 1px borders, legible labels, full-width mobile primary actions, 44px targets, visible focus and explicit disabled states. Privacy and source accuracy remain visible. Live scans expose persistent loading and inline errors, incomplete branch coverage and partial totals. No account/paywall bypass, no external design dependency.
+
+## 4. Motion and choreography
+Original native CSS uses brief, interruptible spring-like easing, no extra CDN weight: press feedback, navigation entrance, subtle stagger, progress-bar transitions, toast reveal, and truthful loading spinner. Checklists update immediately on local save (shared mode retains rollback semantics). Focus and expanded disclosures are retained across same-screen renders. Reduced-motion preference disables transitions and animations; navigation does not animate ordinary state updates.
+
+
+## 5. Creative director review (deployed build 7)
+- **Hierarchy:** Rendered Plan at 1363 CSS px: one dark primary CTA in a dedicated next-step band, fully above the fold. Budget: one dark submit control; Shop signed-out: one dark sign-in link control; Cook: checklist is the action. More necessarily exposes independent settings forms.
+- **Alignment and rhythm:** Rendered five screens share the same left edge, heading rhythm and 18px main panel gutters. No document-level horizontal overflow on any desktop view. The amount label on Budget renders inline, and can be further improved by making it a block label.
+- **Edge cases:** Unit tests cover a 35+ character member name, empty/zero receipts, zero branch rows, no complete basket, locked copy, selection/pressed semantics, progress, scan error, and loading. Desktop rendering confirms empty receipt state and real label accessibility. Example basket is explicitly identified as illustrative, though it should become less prominent once a shopper saves a location.
+- **Accessibility:** Measured core text/background ratios: 13.41 (body), 6.36 (muted), 9.66 (primary), 7.54 (next action), 9.26 (featured detail), 7.23 (warning), 10.06 (active nav), 6.99 (warning pill), 5.17 (placeholder). Disabled text 4.48 (inactive controls exempt); could darken it slightly. Navigation puts focus on page title; visible inputs have labels. Reduced motion CSS and touch-target rules are provided. No claim of full WCAG conformance or actual phone rendering: desktop browser was available but local responsive Chromium binary was absent.
+- **Preservation:** Owner-only scanner mock, authorized scan response, and actual receipt form tests pass; server-side branch isolation, SSE, stock and promo guards pass.
+
+### Critique refinements
+Stacked the budget label above its amount, improved disabled control contrast to 5.07:1, and removed demo baskets from the default shopping view once a real postal code has been saved. The explicitly illustrative demo remains available before a location is set. Tests rerun successfully.
