@@ -28,6 +28,9 @@ Use a new Supabase project. No private info or third-party secrets are part of t
 
 ## Grocery feed integration
 
+**No-signup public comparison:** Shop → enter and save a Canadian postal code → Scan public prices. Calls the documented GroceryPulse.ca shopper plan API directly (no key/account), sending only the FSA (first three characters) and quantities that remain after pantry deduction. Calls are user-initiated; observations stay in memory. The feed returns dated city/chain medians up to eight days old, not exact branch prices or stock. Any missing, differently matched, or assumed quantities remain visible; estimates are separate from branch baskets and cannot be recorded as a verified checkout. Links let shoppers check actual product packs and stock at their selected branch. Costco warehouse, local flyers, Walmart and Superstore verification links are also provided; Costco and online marketplaces are not covered by the feed. See https://grocerypulse.ca/agents and https://grocerypulse.ca/terms. No signup or paid data service is required.
+
+
 The one-location optimizer is working for full package sizes and prices, with expired/unavailable/missing lines excluding a store. It ranks only complete baskets; does not use unverified individual flyer deals to force an incomplete basket. Enter a Canadian postal code. Grocery prices vary by exact branch, dates, pack sizes and inventory.
 
 - **Manual:** Settings → Grocery price data permits per-location prices and validity dates, or import a JSON file. Download the sample JSON format for the required ingredient IDs. Use the exact store address. Examples are fake, not current prices.
@@ -43,3 +46,4 @@ Follow Health Canada: chill promptly, refrigerate leftovers only 2–3 days, fre
 ## Privacy
 
 Local data remains in browser storage; export only if wanted, and keep the file private. The public web shell does not expose real data by itself. The deployed authenticated backend and pricing provider are separately configured.
+
