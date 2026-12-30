@@ -77,7 +77,7 @@ function publicShoppingList(){
  beans:n=>n+' cans canned red kidney beans 540mL',
  veg:n=>pack(n,750)+' packs frozen mixed vegetables 750g',
  eggs:n=>pack(n,12)+' dozen large eggs',
- flour:n=>pack(n,2500)+' bag(s) all-purpose flour 2.5kg',
+ flour:n=>pack(n,2500)+(pack(n,2500)===1?' bag':' bags')+' all-purpose flour 2.5kg',
  yeast:n=>n+' g instant yeast',oil:n=>pack(n,946)+' bottles canola oil 946mL',
  salt:n=>n+' g salt',seasoning:n=>n+' g seasoning blend'
  };
